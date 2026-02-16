@@ -14,41 +14,41 @@
 - [x] Regenerate Prisma/client types (if required in this repo flow).
 
 ## 3. Backend API
-- [ ] Implement `GET /api/conversations` (list conversations for current project/user).
-- [ ] Implement `GET /api/conversations/:id` (full history ordered by timestamp).
-- [ ] Implement `POST /api/conversations` (create conversation + return id).
-- [ ] Implement `POST /api/conversations/:id/messages`:
-- [ ] Validate input and conversation ownership.
-- [ ] Store user message.
-- [ ] Call LLM provider.
-- [ ] Store assistant reply.
-- [ ] Return assistant reply payload.
+- [x] Implement `GET /api/conversations` (list conversations for current project/user).
+- [x] Implement `GET /api/conversations/:id` (full history ordered by timestamp).
+- [x] Implement `POST /api/conversations` (create conversation + return id).
+- [x] Implement `POST /api/conversations/:id/messages`:
+- [x] Validate input and conversation ownership.
+- [x] Store user message.
+- [x] Call LLM provider.
+- [x] Store assistant reply.
+- [x] Return assistant reply payload.
 
 ## 4. Tracing
-- [ ] Add trace/span around each LLM call in message endpoint.
-- [ ] Include input prompt/user message in trace input.
-- [ ] Include assistant output/error in trace output.
+- [x] Add trace/span around each LLM call in message endpoint.
+- [x] Include input prompt/user message in trace input.
+- [x] Include assistant output/error in trace output.
 
 ## 5. Frontend Navigation + Route
-- [ ] Add “Assistant” entry to left sidebar.
-- [ ] Add page/route for assistant UI.
+- [x] Add “Assistant” entry to left sidebar.
+- [x] Add page/route for assistant UI.
 
 ## 6. Frontend UI
-- [ ] Build conversations sidebar (list + active selection + “New Conversation”).
-- [ ] Build chat pane (message list, sender styling, timestamps).
-- [ ] Build message input (Enter to send, disabled/loading state).
-- [ ] Add optimistic user message append.
-- [ ] Append assistant response when API returns.
-- [ ] Add loading and error states.
-- [ ] Ensure responsive layout and keyboard accessibility.
+- [x] Build conversations sidebar (list + active selection + “New Conversation”).
+- [x] Build chat pane (message list, sender styling, timestamps).
+- [x] Build message input (Enter to send, disabled/loading state).
+- [x] Add optimistic user message append.
+- [x] Append assistant response when API returns.
+- [x] Add loading and error states.
+- [x] Ensure responsive layout and keyboard accessibility.
 
 ## 7. Frontend Data Layer
-- [ ] Add API client/hooks for:
-- [ ] `GET /api/conversations`
-- [ ] `GET /api/conversations/:id`
-- [ ] `POST /api/conversations`
-- [ ] `POST /api/conversations/:id/messages`
-- [ ] Keep state transitions explicit (selected conversation, pending send, errors).
+- [x] Add API client/hooks for:
+- [x] `GET /api/conversations`
+- [x] `GET /api/conversations/:id`
+- [x] `POST /api/conversations`
+- [x] `POST /api/conversations/:id/messages`
+- [x] Keep state transitions explicit (selected conversation, pending send, errors).
 
 ## 8. Tests
 - [ ] Add backend tests:
