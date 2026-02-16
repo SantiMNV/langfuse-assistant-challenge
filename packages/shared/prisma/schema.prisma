@@ -86,8 +86,37 @@ model User {
   commentReactions          CommentReaction[]
   notificationPreferences   NotificationPreference[]
   defaultViews              DefaultView[]               @relation("DefaultViewUser")
+  conversations             Conversation[]
 
   @@map("users")
+}
+
+model Conversation {
+  id        String    @id @default(cuid())
+  userId    String    @map("user_id")
+  startedAt DateTime  @default(now()) @map("started_at")
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  messages  Message[]
+
+  @@index([userId, startedAt(sort: Desc)])
+  @@map("conversations")
+}
+
+enum MessageSender {
+  USER      @map("user")
+  ASSISTANT @map("assistant")
+}
+
+model Message {
+  id             String        @id @default(cuid())
+  conversationId String        @map("conversation_id")
+  sender         MessageSender
+  content        String
+  timestamp      DateTime      @default(now()) @map("timestamp")
+  conversation   Conversation  @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId, timestamp(sort: Asc)])
+  @@map("messages")
 }
 
 model VerificationToken {
