@@ -51,25 +51,25 @@
 - [x] Keep state transitions explicit (selected conversation, pending send, errors).
 
 ## 8. Tests
-- [ ] Add backend tests:
-- [ ] conversation listing
-- [ ] history retrieval
-- [ ] message posting + persistence
-- [ ] Add frontend test:
-- [ ] start conversation
-- [ ] send message
-- [ ] render response
-- [ ] Run lint and fix issues (`pnpm run lint`, `pnpm run lint:fix` if needed).
+- [x] Add backend tests:
+- [x] conversation listing
+- [x] history retrieval
+- [x] message posting + persistence
+- [x] Add frontend test:
+- [x] start conversation
+- [x] send message
+- [x] render response
+- [x] Run lint and fix issues (`pnpm run lint`, `pnpm run lint:fix` if needed).
 
 ## 9. Docs + Spec
-- [ ] Update README with:
-- [ ] migration steps
-- [ ] how to run/access Assistant page
-- [ ] example API calls
-- [ ] Update OpenAPI/Swagger spec with new endpoints.
+- [x] Update README with:
+- [x] migration steps
+- [x] how to run/access Assistant page
+- [x] example API calls
+- [x] Update OpenAPI/Swagger spec with new endpoints.
 
 ## 10. Final Interview Prep
-- [ ] Prepare change summary (data model, API, UI, tests).
-- [ ] List key files changed for walkthrough.
-- [ ] Write trade-offs + future improvements (streaming, pagination, auth hardening, retries).
-- [ ] Rehearse 45-min walkthrough and likely Q&A topics.
+- [x] Prepare change summary (data model, API, UI, tests).
+- [x] List key files changed for walkthrough.
+- [x] Write trade-offs + future improvements (streaming, pagination, auth hardening, retries).
+- [x] Rehearse 45-min walkthrough and likely Q&A topics.

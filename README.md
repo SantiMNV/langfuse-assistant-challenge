@@ -259,6 +259,20 @@ Your contributions are welcome!
 - Raise and comment on [Issues](https://github.com/langfuse/langfuse/issues).
 - Open a PR - see [CONTRIBUTING.md](CONTRIBUTING.md) for details on how to setup a development environment.
 
+## 🧪 Assistant Challenge Notes
+
+For the Assistant feature implementation in this workspace, see:
+
+- [Assistant Implementation Guide](./ASSISTANT_IMPLEMENTATION.md)
+
+It includes:
+
+- migration and API endpoint summary
+- how to run the project locally
+- how to run the assistant tests
+- architecture explanation (frontend/backend/tracing flow)
+- walkthrough and Q&A prep notes
+
 ## 🥇 License
 
 This repository is MIT licensed, except for the `ee` folders. See [LICENSE](LICENSE) and [docs](https://langfuse.com/docs/open-source) for more details.
