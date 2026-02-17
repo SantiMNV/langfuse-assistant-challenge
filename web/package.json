@@ -41,7 +41,7 @@
     "@headlessui/react": "2.2.7",
     "@headlessui/tailwindcss": "0.2.1",
     "@heroicons/react": "^2.1.5",
-    "@hookform/resolvers": "^5.1.1",
+    "@hookform/resolvers": "^5.2.2",
     "@langchain/core": "^0.3.80",
     "@langfuse/ee": "workspace:*",
     "@langfuse/shared": "workspace:*",
