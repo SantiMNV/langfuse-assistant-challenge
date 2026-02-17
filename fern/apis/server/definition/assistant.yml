@@ -1,0 +1,110 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/fern-api/fern/main/fern.schema.json
+service:
+  auth: false
+  base-path: /api
+  endpoints:
+    listConversations:
+      docs: |
+        List assistant conversations for the authenticated web user in descending `startedAt` order.
+        Requires a valid Langfuse web session.
+      method: GET
+      path: /conversations
+      request:
+        name: ListConversationsRequest
+        query-parameters:
+          projectId:
+            type: string
+            docs: Project id used for access checks.
+      response: ListConversationsResponse
+
+    createConversation:
+      docs: |
+        Create a new assistant conversation for the authenticated web user.
+        Requires a valid Langfuse web session.
+      method: POST
+      path: /conversations
+      request:
+        name: CreateConversationRequest
+        query-parameters:
+          projectId:
+            type: string
+            docs: Project id used for access checks.
+      response:
+        status-code: 201
+        type: CreateConversationResponse
+
+    getConversation:
+      docs: |
+        Retrieve full message history for a conversation owned by the authenticated web user.
+        Messages are returned in ascending timestamp order.
+      method: GET
+      path: /conversations/{id}
+      path-parameters:
+        id:
+          type: string
+          docs: Conversation id.
+      request:
+        name: GetConversationRequest
+        query-parameters:
+          projectId:
+            type: string
+            docs: Project id used for access checks.
+      response: Conversation
+
+    postConversationMessage:
+      docs: |
+        Append a user message to a conversation, invoke the configured project LLM, persist both user and assistant
+        messages, and return the assistant message.
+      method: POST
+      path: /conversations/{id}/messages
+      path-parameters:
+        id:
+          type: string
+          docs: Conversation id.
+      request: PostConversationMessageRequest
+      response: PostConversationMessageResponse
+
+types:
+  ListConversationsResponse:
+    properties:
+      conversations: list<ConversationSummary>
+
+  ConversationSummary:
+    properties:
+      id: string
+      startedAt: datetime
+      messageCount: integer
+
+  CreateConversationResponse:
+    properties:
+      id: string
+
+  Conversation:
+    properties:
+      id: string
+      startedAt: datetime
+      messages: list<ConversationMessage>
+
+  ConversationMessage:
+    properties:
+      id: string
+      conversationId: string
+      sender:
+        type: string
+        docs: Message sender. One of `user` or `assistant`.
+      content: string
+      timestamp: datetime
+
+  PostConversationMessageRequest:
+    properties:
+      projectId: string
+      content:
+        type: string
+        docs: Non-empty user message content.
+      provider:
+        type: optional<string>
+        docs: Optional provider override for project LLM connection selection.
+
+  PostConversationMessageResponse:
+    properties:
+      message: ConversationMessage
